@@ -1,0 +1,13 @@
+# Rule-based tagging, always on, no API needed. Edit freely.
+tags:
+  Hazardous chemicals: [hazardous, chemical, MSIHC, MAH, isolated storage, toxic, CLP, SDS, REACH]
+  Explosives & petroleum: [explosive, petroleum, PESO, cylinder, SMPV, gas cylinder, licence, ammonium nitrate, fireworks, LPG, CNG]
+  Narcotics / NDPS: [NDPS, narcotic, psychotropic, precursor, opium, CBN, controlled substance, ephedrine, tramadol]
+  Import / Export: [import, export, DGFT, ITC(HS), EXIM, foreign trade, FTP, advance authorisation, restricted, prohibited, IEC]
+  Customs & duty: [customs, duty, tariff, BCD, anti-dumping, CBIC, drawback, IGST, countervailing]
+  Standards / QCO: [BIS, quality control order, QCO, ISI, certification, standard mark, IS ]
+  Drugs & pharma: [drug, CDSCO, pharma, medical device, cosmetic, schedule, import licence, clinical]
+  Chemical weapons (CWC): [chemical weapons, CWC, schedule 1, schedule 2, schedule 3, OPCW, NACWC, scheduled chemical, declaration]
+  Warehousing / logistics: [warehouse, storage, logistics, railway, freight, rake]
+# Items matching any of these are flagged as high priority in the digest.
+priority: [mandatory, with immediate effect, prohibited, ban, suspension, deadline, last date, amendment, new rules, draft]
