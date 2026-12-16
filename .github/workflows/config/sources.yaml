@@ -1,0 +1,96 @@
+# One entry per source. Add/remove/disable freely, no code changes needed.
+# type: rss | html
+# selector: optional CSS selector to restrict link scanning to the listing area
+#           (the single best fix when a source returns noise or nothing).
+# js: true renders the page with Playwright (for Angular/React sites).
+# verify_ssl: false for government sites with broken certificates.
+# URLs below are best-known starting points: run `python -m regwatch test` and adjust.
+
+sources:
+  - name: CDSCO - Notices
+    regulator: CDSCO
+    type: html
+    url: https://cdsco.gov.in/opencms/opencms/en/Notifications/Public-Notices/
+    verify_ssl: false
+  - name: CDSCO - Gazette Notifications
+    regulator: CDSCO
+    type: html
+    url: https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/
+    verify_ssl: false
+
+  - name: DGFT - Notifications
+    regulator: DGFT
+    type: html
+    url: https://www.dgft.gov.in/CP/?opt=notification
+    js: true
+  - name: DGFT - Public Notices
+    regulator: DGFT
+    type: html
+    url: https://www.dgft.gov.in/CP/?opt=public-notice
+    js: true
+  - name: DGFT - Trade Notices
+    regulator: DGFT
+    type: html
+    url: https://www.dgft.gov.in/CP/?opt=trade-notice
+    js: true
+
+  - name: BIS - Notifications
+    regulator: BIS
+    type: html
+    url: https://www.bis.gov.in/
+    verify_ssl: false
+
+  - name: PESO - Circulars & Notifications
+    regulator: PESO
+    type: html
+    url: https://peso.gov.in/web/
+    verify_ssl: false
+
+  - name: Dept of Revenue
+    regulator: Department of Revenue
+    type: html
+    url: https://dor.gov.in/
+    verify_ssl: false
+  - name: CBIC - Customs Notifications
+    regulator: Department of Revenue (CBIC)
+    type: html
+    url: https://www.cbic.gov.in/
+    verify_ssl: false
+
+  - name: CBN - Central Bureau of Narcotics
+    regulator: CBN
+    type: html
+    url: https://cbn.nic.in/
+    verify_ssl: false
+  - name: NCB - Narcotics Control Bureau
+    regulator: NCB
+    type: html
+    url: https://narcoticsindia.nic.in/
+    verify_ssl: false
+
+  # CWC = Chemical Weapons Convention: National Authority (NACWC), Dept of Chemicals & Petrochemicals
+  - name: NACWC - Chemical Weapons Convention
+    regulator: CWC (NACWC)
+    type: html
+    url: https://www.nacwc.gov.in/
+    verify_ssl: false
+
+  # MSIHC (Manufacture, Storage & Import of Hazardous Chemical Rules): tracked via MoEFCC and CPCB
+  - name: MoEFCC - Notifications (MSIHC)
+    regulator: MSIHC (MoEFCC)
+    type: html
+    url: https://moef.gov.in/
+    verify_ssl: false
+  - name: CPCB - Notifications (MSIHC)
+    regulator: MSIHC (CPCB)
+    type: html
+    url: https://cpcb.nic.in/
+    verify_ssl: false
+
+  # "IR": unclear. Assumed Indian Railways (dangerous-goods rules). Disabled until you confirm.
+  - name: Indian Railways - Board Circulars
+    regulator: IR
+    type: html
+    url: https://indianrailways.gov.in/
+    verify_ssl: false
+    enabled: false
