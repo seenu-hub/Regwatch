@@ -1,0 +1,9 @@
+requests>=2.31
+beautifulsoup4>=4.12
+python-dateutil>=2.8
+pyyaml>=6.0
+streamlit>=1.30
+pandas>=2.0
+pypdf>=4.0
+# optional: pip install anthropic   (LLM summaries)
+# optional: pip install playwright && playwright install chromium   (JavaScript-heavy sites)
