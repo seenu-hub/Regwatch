@@ -8,12 +8,19 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: pip install -r requirements.txt anthropic playwright && playwright install --with-deps chromium
-      - run: python -m regwatch run
+      - name: Get the code
+        run: git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+
+      - name: Install
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q requests beautifulsoup4 python-dateutil pyyaml pypdf anthropic
+          .venv/bin/pip install -q playwright && .venv/bin/playwright install --with-deps chromium || echo "Playwright skipped (DGFT may fail)"
+
+      - name: Run python -m regwatch run
+        run: .venv/bin/python -m regwatch run
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -21,8 +28,12 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
       - name: Save database and digest
         run: |
-          git config user.name "regwatch-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data digests docs && git commit -m "daily update" || echo "nothing to commit"
+          git config user.name "regwatch-bot"
+          git config user.email "bot@users.noreply.github.com"
+          mkdir -p data digests docs
+          git add data digests docs
+          git commit -m "daily update" || echo "nothing to commit"
           git push
